@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame">
+<rect width="32" height="32" rx="16" fill="#111111" fill-opacity="0.7"/>
+<rect x="0.5" y="0.5" width="31" height="31" rx="15.5" stroke="white" stroke-opacity="0.4"/>
+<path id="Vector" d="M10.8235 8C9.88235 8 8.94118 8.05714 8 8.17143C12.7059 9.6 15.9059 12.5714 15.9059 16C15.9059 19.4286 12.7059 22.4 8 23.8286C8.94118 23.9429 9.88235 24 10.8235 24C18.1647 24 24 20.4571 24 16C24 11.5429 18.1647 8 10.8235 8Z" fill="white" stroke="black"/>
+</g>
+</svg>

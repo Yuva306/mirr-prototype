@@ -1,0 +1,129 @@
+/* Prototype chrome + interaction states. Screen visuals come from the Figma code in screens/*.tsx. */
+html, body { margin: 0; height: 100%; background: #1c1c1e; font-family: 'DM Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+#root { height: 100%; }
+* { -webkit-tap-highlight-color: transparent; }
+img { -webkit-user-drag: none; user-select: none; }
+
+/* ---------- Stage + device ---------- */
+.stage { height: 100%; display: flex; align-items: center; justify-content: center; gap: 32px; padding: 24px; box-sizing: border-box; }
+.device-shell { position: relative; flex: none; }
+.device {
+  position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; background: #111;
+  border-radius: 44px; box-shadow: 0 0 0 10px #0b0b0c, 0 0 0 11px #2a2a2d, 0 30px 80px rgba(0,0,0,.55);
+  user-select: none; touch-action: manipulation;
+}
+.screen-layer { position: absolute; inset: 0; will-change: transform, opacity; }
+.screen-layer > * { width: 100%; height: 100%; }
+
+/* screen-to-screen transitions (spring-ish easing; Figma "smart animate"/push feel) */
+@keyframes push-in { from { transform: translate3d(28%,0,0); opacity: .0; } to { transform: none; opacity: 1; } }
+@keyframes push-out { from { transform: none; opacity: 1; } to { transform: translate3d(-12%,0,0); opacity: 0; } }
+@keyframes pop-in { from { transform: translate3d(-12%,0,0); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pop-out { from { transform: none; opacity: 1; } to { transform: translate3d(28%,0,0); opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; transform: scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+.enter-push { animation: push-in .42s cubic-bezier(.22,1.12,.36,1) both; z-index: 2; }
+.exit-push  { animation: push-out .32s cubic-bezier(.4,0,.2,1) both; z-index: 1; }
+.enter-pop  { animation: pop-in .42s cubic-bezier(.22,1.12,.36,1) both; z-index: 2; }
+.exit-pop   { animation: pop-out .32s cubic-bezier(.4,0,.2,1) both; z-index: 3; }
+.enter-fade { animation: fade-in .36s cubic-bezier(.22,1,.36,1) both; z-index: 2; }
+.exit-fade  { animation: fade-out .28s ease both; z-index: 1; }
+.exit-push, .exit-pop, .exit-fade { pointer-events: none; }
+
+/* ---------- Tap targets: hover + press ---------- */
+.tap { cursor: pointer; transition: transform .45s cubic-bezier(.34,1.56,.64,1), filter .18s ease, opacity .18s ease, background-color .18s ease; }
+.tap:hover { filter: brightness(1.18); }
+.tap.bg-\[\#f0f0f0\]:hover, .tap.bg-white:hover { filter: brightness(.93); }
+.tap:active { transform: scale(.96); transition: transform .09s ease-out, filter .09s ease; filter: brightness(1.05); }
+.tap.bg-\[\#f0f0f0\]:active, .tap.bg-white:active { filter: brightness(.88); }
+
+/* list rows inside cards (Settings, measurements) */
+.row-hover { transition: background-color .18s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
+.row-hover:hover { background-color: rgba(255,255,255,0.04); }
+.row-hover:active { background-color: rgba(255,255,255,0.08); transform: scale(.985); transition-duration: .09s; }
+
+/* "Buy on <vendor> for ₹X" rows */
+.buy-row { transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+.buy-row .price-pill { transition: background-color .18s ease; }
+.buy-row:hover .price-pill { background-color: rgba(255,255,255,0.16); }
+.buy-row:active { transform: scale(.97); transition-duration: .09s; }
+
+/* ---------- Composer / input focus ---------- */
+.composer { transition: background-color .2s ease, box-shadow .2s ease, transform .4s cubic-bezier(.34,1.56,.64,1); }
+.composer:hover { background-color: rgba(255,255,255,0.14); }
+.composer:active { transform: scale(.985); }
+.composer.is-focused, .composer:focus-within { background-color: rgba(255,255,255,0.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28); }
+.composer .caret { display: none; }
+.composer.is-focused .caret { display: block; width: 1.5px; height: 18px; margin-right: -13.5px; background: #fff; border-radius: 1px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.field { transition: background-color .2s ease, box-shadow .2s ease; cursor: text; }
+.field:hover { background-color: rgba(255,255,255,0.1); }
+.field:focus-within { background-color: rgba(255,255,255,0.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.28); }
+
+/* ---------- Swipe cards ---------- */
+.swipe-card { cursor: grab; }
+.swipe-card.dragging { cursor: grabbing; }
+.swipe-card.dragging .tap { transition: none; }
+.card-behind { transform: translate3d(0,10px,0) scale(.94); opacity: .55; }
+@keyframes card-reveal { from { transform: translate3d(0,10px,0) scale(.94); opacity: .55; } to { transform: none; opacity: 1; } }
+.card-reveal { animation: card-reveal .5s cubic-bezier(.22,1.25,.36,1) both; }
+
+/* Suggested Styles sheet entrance */
+@keyframes sheet-up { from { transform: translate3d(0,100%,0); } to { transform: none; } }
+@keyframes dim-in { from { opacity: 0; } to { opacity: 1; } }
+.sheet-up { animation: sheet-up .55s cubic-bezier(.22,1.1,.36,1) both; }
+.sheet-dim { animation: dim-in .4s ease both; }
+
+/* OS notifications arriving */
+@keyframes notif-drop { from { transform: translate3d(0,-40px,0) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+.notif-drop { animation: notif-drop .6s .25s cubic-bezier(.22,1.2,.36,1) both; }
+
+.no-scrollbar { scrollbar-width: none; overscroll-behavior: contain; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---------- Prototype navigator (outside the phone) ---------- */
+.nav-panel { width: 230px; max-height: calc(100vh - 48px); overflow: auto; color: #d6d6d8; font-size: 12px; scrollbar-width: thin; }
+.nav-panel h1 { font-size: 15px; font-weight: 800; margin: 0 0 2px; color: #fff; }
+.nav-panel .sub { color: #8a8a8e; margin: 0 0 14px; line-height: 1.4; }
+.nav-panel h2 { font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: #8a8a8e; margin: 14px 0 6px; font-weight: 600; }
+.nav-panel button { display: block; width: 100%; text-align: left; background: transparent; border: 0; color: inherit; font: inherit; padding: 6px 10px; border-radius: 8px; cursor: pointer; transition: background-color .15s; }
+.nav-panel button:hover { background: rgba(255,255,255,0.07); }
+.nav-panel button.active { background: rgba(255,255,255,0.14); color: #fff; }
+.nav-panel .restart { margin-top: 4px; background: #f0f0f0; color: #1e1e1e; text-align: center; font-weight: 600; border-radius: 999px; padding: 8px 10px; }
+.nav-panel .restart:hover { background: #e2e2e2; }
+.nav-select { display: none; }
+@media (max-width: 760px) {
+  .stage { padding: 0; gap: 0; flex-direction: column; }
+  .nav-panel { display: none; }
+  .nav-select { display: block; position: fixed; top: 8px; left: 8px; z-index: 50; font: 12px 'DM Sans', sans-serif; max-width: 60vw; }
+  .device { border-radius: 0; box-shadow: none; }
+}
+
+/* Checkbox hover variant (Figma Checkbox "hover": stroke #85858F) */
+.cb-row:hover div.cb-box { border-color: #85858f; }
+
+/* Feedback toast for taps that have no screen behind them */
+.proto-toast {
+  position: absolute; left: 50%; bottom: 128px; z-index: 100; transform: translateX(-50%);
+  max-width: 300px; width: max-content; box-sizing: border-box; padding: 10px 18px; border-radius: 999px;
+  background: rgba(20,20,20,0.94); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  color: #fff; font: 500 13px/1.3 'DM Sans', sans-serif; font-variation-settings: "opsz" 14; text-align: center;
+  pointer-events: none; animation: toast-in .45s cubic-bezier(.22,1.2,.36,1) both, toast-out .3s ease 1.9s forwards;
+}
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 12px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes toast-out { to { opacity: 0; transform: translate(-50%, 6px); } }
+
+/* Suggested Styles deck: cards spring forward into the front slot when the top card is rated */
+.deck-slot { transform-origin: 50% 0; transition: transform .6s cubic-bezier(.22,1.2,.36,1), opacity .45s ease; will-change: transform, opacity; }
+
+/* Chats / Trial room segmented control: sliding pill + body swap */
+.seg-pill { transition: transform .45s cubic-bezier(.22,1.2,.36,1); }
+.seg-tab p { transition: color .25s ease; }
+@keyframes tab-in-right { from { opacity: 0; transform: translate3d(24px,0,0); } to { opacity: 1; transform: none; } }
+@keyframes tab-in-left { from { opacity: 0; transform: translate3d(-24px,0,0); } to { opacity: 1; transform: none; } }
+.tab-in-right { animation: tab-in-right .38s cubic-bezier(.22,1,.36,1) both; }
+.tab-in-left { animation: tab-in-left .38s cubic-bezier(.22,1,.36,1) both; }
+
+/* Heart toggle pop */
+@keyframes like-pop { 0% { transform: scale(1); } 35% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.like-pop { animation: like-pop .45s cubic-bezier(.34,1.56,.64,1); }

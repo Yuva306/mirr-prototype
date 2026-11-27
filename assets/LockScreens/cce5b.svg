@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="360" height="800" viewBox="0 0 360 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame">
+<rect width="360" height="800" fill="url(#paint0_radial_0_8)"/>
+<ellipse id="Ellipse" cx="183" cy="460" rx="130" ry="12" fill="black" fill-opacity="0.18"/>
+<path id="Vector" d="M53 401.099C53 388.883 63 380.738 78 378.702L273 360.378C293 358.342 307 364.45 307 380.738V382.774C307 397.027 295 403.135 281 404.153L263 406.189V452H223V411.279L103 423.495H63C57 423.495 53 417.387 53 409.243V401.099Z" fill="#0F0F0F" stroke="black"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_8" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 400) scale(150 333.333)">
+<stop stop-color="#D9C9B3"/>
+<stop offset="1" stop-color="#615447"/>
+</radialGradient>
+</defs>
+</svg>
